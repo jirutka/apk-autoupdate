@@ -325,7 +325,7 @@ edebug "Sourcing config $_config"
 # Source functions again to ensure that CONFIG did not override any function.
 . "$DATA_DIR"/functions.sh
 
-_packages_blacklist=$(case_patt "$packages_blacklist")
+_packages_blacklist="$(case_patt $packages_blacklist)"
 _upgrades_avail=''
 _pkgs_upgrade=''
 
@@ -405,8 +405,8 @@ after_upgrade "$_packages_upgraded"
 ## 6. Find and restart affected services
 
 # Preprocess case patterns for use in default_can_restart_service().
-_services_whitelist_patt=$(case_patt "$services_whitelist")
-_services_blacklist_patt=$(case_patt "$services_blacklist")
+_services_whitelist_patt="$(case_patt $services_whitelist)"
+_services_blacklist_patt="$(case_patt $services_blacklist)"
 
 for pid in $(procs_using_modified_files "$check_mapped_files_filter"); do
 	exe=$(proc_exe $pid) || continue

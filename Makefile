@@ -55,7 +55,7 @@ install: install-conf install-data install-exec install-man
 #: Install configuration files into $DESTDIR/$sysconfdir/apk/.
 install-conf: etc/autoupdate.conf
 	$(INSTALL) -d $(DESTDIR)$(sysconfdir)/apk/
-	$(INSTALL) -m 640 $< $(DESTDIR)$(sysconfdir)/apk/
+	$(INSTALL) -m 644 $< $(DESTDIR)$(sysconfdir)/apk/
 
 #: Install data files into $DESTDIR/$datadir/.
 install-data: $(DATA_FILES)

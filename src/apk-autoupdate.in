@@ -340,7 +340,7 @@ _unhandled_pids=''
 
 einfo 'Checking available updates...'
 
-_apk update --quiet ${DEBUG:+"--verbose"}
+_apk update -U --quiet ${DEBUG:+"--verbose"}
 
 ## 2. Check and maybe perform self-upgrade
 
